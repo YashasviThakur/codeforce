@@ -3,6 +3,8 @@
 
 using namespace std;
 
+using ll = long long;
+
 void solve() {
     int n;
     cin >> n;
@@ -10,23 +12,23 @@ void solve() {
     vector<long long> a(n), b(n);
     for (int i = 0; i < n; ++i) cin >> a[i];
     for (int i = 0; i < n; ++i) cin >> b[i];
-    
-    long long current_balance = 0;
-    bool possible = true;
-    
-    for (int i = 0; i < n; ++i) {
-        current_balance += (b[i] - a[i]);
-        if (current_balance < 0) {
-            possible = false;
-            break;
+    if(a[0]>b[0]){
+        cout << "NO" << "\n";
+        return ;
+    }
+    for(int i = 1 ; i<n;i++){
+        if(a[i]+a[i-1]>b[i]+b[i-1]&&a[i]>b[i]){
+            ll diff = a[i]-b[i];
+            ll temp = a[i-1]+diff;
+            ll diff2 = temp - b[i-1];
+            if((a[0]+diff2)>b[0]&&diff2>0){
+                cout << "NO" << "\n";
+                return ; 
+            }
         }
     }
-    
-    if (possible) {
-        cout << "YES\n";
-    } else {
-        cout << "NO\n";
-    }
+    cout << "YES" << "\n";
+
 }
 
 int main() {
